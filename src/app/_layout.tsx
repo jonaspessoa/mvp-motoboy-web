@@ -3,13 +3,40 @@ import { Sora_600SemiBold, Sora_700Bold } from '@expo-google-fonts/sora';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { ActivityIndicator, View } from 'react-native';
+import { useEffect } from 'react';
+import { ActivityIndicator, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { RadarLogo } from '../components/ui';
 import { AuthProvider } from '../context/AuthContext';
 import { ThemeProvider, useTheme } from '../context/ThemeContext';
 
+const WEB_CSS = `
+  html, body, #root { height: 100%; height: 100dvh; margin: 0; padding: 0; background: #101715; overscroll-behavior: none; }
+  body { position: fixed; inset: 0; overflow: hidden; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+  #root { display: flex; flex-direction: column; }
+  #root > div { flex: 1; min-height: 0; }
+  * { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  *::-webkit-scrollbar { display: none; width: 0; height: 0; }
+  input, textarea { font-size: 16px !important; }
+  button, [role="button"] { cursor: pointer; user-select: none; -webkit-user-select: none; }
+  img { user-select: none; -webkit-user-drag: none; }
+`;
+
+function useWebShell() {
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    const style = document.createElement('style');
+    style.id = 'moto-radar-web-shell';
+    style.textContent = WEB_CSS;
+    document.head.appendChild(style);
+    const meta = document.querySelector('meta[name="viewport"]');
+    meta?.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover');
+    return () => { style.remove(); };
+  }, []);
+}
+
 function Shell() {
+  useWebShell();
   const { colors, resolved } = useTheme();
   return (
     <>
