@@ -56,7 +56,7 @@ export default function HelpScreen() {
           <Text style={{ fontFamily: fonts.bodySemi, fontSize: 14, color: colors.cloud }}>Assistente Moto</Text>
           <Text style={{ fontFamily: fonts.body, fontSize: 13, color: colors.steel }}>Online • posso ajudar com o app</Text>
         </View>
-        <ScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false} ref={(r) => { scrollRef.current = r as typeof scrollRef.current; }} contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingVertical: spacing.lg, gap: spacing.md }}>
+        <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} ref={(r) => { scrollRef.current = r as typeof scrollRef.current; }} contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingVertical: spacing.lg, gap: spacing.md }}>
           {messages.map((m, i) => (
             <View key={i} style={{
               alignSelf: m.de === 'voce' ? 'flex-end' : 'flex-start', maxWidth: '85%',
