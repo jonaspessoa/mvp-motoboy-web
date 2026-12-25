@@ -27,8 +27,8 @@ export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   return (
-    <Tabs style={{ flex: 1, minHeight: 0, height: '100%', flexDirection: 'column', backgroundColor: colors.night }}>
-      <View style={{ flex: 1, minHeight: 0, overflow: 'hidden' }}>
+    <Tabs style={{ flex: 1, minHeight: 0, minWidth: 0, flexDirection: 'column', backgroundColor: colors.night }}>
+      <View style={{ flex: 1, minHeight: 0, minWidth: 0, overflow: 'hidden' }}>
         <TabSlot />
       </View>
       <TabList style={{
