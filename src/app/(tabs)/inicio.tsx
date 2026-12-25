@@ -24,7 +24,7 @@ export default function HomeScreen() {
 
   return (
     <Screen>
-      <ScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false}
+      <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.md }}
         refreshControl={Platform.OS === 'web' ? undefined : <RefreshControl refreshing={loc.status === 'loading'} onRefresh={loc.refresh} tintColor={colors.radar} />}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: spacing.sm }}>
