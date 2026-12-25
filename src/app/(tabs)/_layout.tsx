@@ -27,12 +27,12 @@ export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
   return (
-    <Tabs style={{ flex: 1, minHeight: 0, height: '100%', backgroundColor: colors.night }}>
+    <Tabs style={{ flex: 1, minHeight: 0, height: '100%', flexDirection: 'column', backgroundColor: colors.night }}>
       <View style={{ flex: 1, minHeight: 0 }}>
         <TabSlot />
       </View>
       <TabList style={{
-        flexDirection: 'row', backgroundColor: colors.carbon,
+        flexDirection: 'row', flexShrink: 0, position: 'relative', backgroundColor: colors.carbon,
         borderTopWidth: 1, borderTopColor: colors.line,
         paddingTop: 8, paddingHorizontal: 12,
         paddingBottom: Math.max(insets.bottom, 10),
