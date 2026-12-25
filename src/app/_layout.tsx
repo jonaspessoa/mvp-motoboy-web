@@ -36,7 +36,16 @@ const WEB_CSS = `
   }
 
   #root > div {
+    display: flex;
     flex: 1 1 0%;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Keep nested app screens shrinkable so their ScrollViews can own scrolling. */
+  #root > div > div {
     min-width: 0;
     min-height: 0;
   }
