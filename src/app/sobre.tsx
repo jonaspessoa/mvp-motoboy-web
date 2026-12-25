@@ -23,7 +23,7 @@ export default function AboutScreen() {
   };
   return (
     <Screen>
-      <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
+      <ScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
         <ScreenHeader title="Sobre o Moto Radar" subtitle="Informação para quem trabalha sobre duas rodas." />
         <View style={{ paddingHorizontal: spacing.xl, gap: spacing.lg }}>
           <Card style={{ alignItems: 'center', gap: spacing.sm }}>

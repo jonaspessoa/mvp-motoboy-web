@@ -12,7 +12,7 @@ import { ThemeProvider, useTheme } from '../context/ThemeContext';
 
 const WEB_CSS = `
   html, body, #root { height: 100%; height: 100svh; margin: 0; padding: 0; background: #101715; overscroll-behavior: none; }
-  body { position: fixed; inset: 0; overflow: hidden; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; touch-action: manipulation; }
+  body { overflow: hidden; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; touch-action: manipulation; }
   #root { display: flex; flex-direction: column; }
   #root > div { flex: 1; min-height: 0; }
   * { -webkit-overflow-scrolling: touch; scrollbar-width: none; }

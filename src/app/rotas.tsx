@@ -61,7 +61,7 @@ export default function RoutesScreen() {
 
   return (
     <Screen>
-      <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
+      <ScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
         <ScreenHeader title="Rotas mais eficientes" subtitle="Priorize o caminho curto até pontos com maior demanda." />
         <View style={{ paddingHorizontal: spacing.xl, gap: spacing.lg }}>
           <SimulatedBadge label="Demanda simulada • rotas e distâncias reais" />

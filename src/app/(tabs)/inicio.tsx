@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
+import { Platform, Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
 import { RealMap } from '../../components/RealMap';
 import { Card, Chip, DemandPill, PrimaryButton, Screen, SectionTitle, SimulatedBadge } from '../../components/ui';
 import { useAuth } from '../../context/AuthContext';
@@ -24,9 +24,9 @@ export default function HomeScreen() {
 
   return (
     <Screen>
-      <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false}
+      <ScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.md }}
-        refreshControl={<RefreshControl refreshing={loc.status === 'loading'} onRefresh={loc.refresh} tintColor={colors.radar} />}>
+        refreshControl={Platform.OS === 'web' ? undefined : <RefreshControl refreshing={loc.status === 'loading'} onRefresh={loc.refresh} tintColor={colors.radar} />}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: spacing.sm }}>
           <Text style={{ fontFamily: fonts.display, fontSize: 15, letterSpacing: 2, color: colors.radar }}>MOTO RADAR</Text>
           <Ionicons name="locate-outline" size={21} color={colors.cloud} />

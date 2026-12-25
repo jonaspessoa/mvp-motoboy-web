@@ -13,7 +13,7 @@ import { DEMAND_LEVEL_LABEL, type DemandLevel } from '../types';
 export function Screen({ children, edges = ['top'] }: { children: ReactNode; edges?: ('top' | 'bottom')[] }) {
   const { colors } = useTheme();
   return (
-    <SafeAreaView edges={edges} style={{ flex: 1, minHeight: 0, backgroundColor: colors.night }}>
+    <SafeAreaView edges={edges} style={{ flex: 1, minHeight: 0, height: '100%', backgroundColor: colors.night }}>
       {children}
     </SafeAreaView>
   );
