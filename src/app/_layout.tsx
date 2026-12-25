@@ -1,9 +1,9 @@
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
 import { Sora_600SemiBold, Sora_700Bold } from '@expo-google-fonts/sora';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ActivityIndicator, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { RadarLogo } from '../components/ui';
@@ -11,32 +11,128 @@ import { AuthProvider } from '../context/AuthContext';
 import { ThemeProvider, useTheme } from '../context/ThemeContext';
 
 const WEB_CSS = `
-  html, body, #root { height: 100%; height: 100svh; margin: 0; padding: 0; background: #101715; overscroll-behavior: none; }
-  body { overflow: hidden; -webkit-tap-highlight-color: transparent; -webkit-text-size-adjust: 100%; touch-action: manipulation; }
-  #root { display: flex; flex-direction: column; }
-  #root > div { flex: 1; min-height: 0; }
-  * { -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  *::-webkit-scrollbar { display: none; width: 0; height: 0; }
-  input, textarea { font-size: 16px !important; }
-  button, [role="button"] { cursor: pointer; user-select: none; -webkit-user-select: none; }
-  img { user-select: none; -webkit-user-drag: none; }
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    height: var(--moto-radar-viewport-height, 100dvh);
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    background: #101715;
+    overscroll-behavior: none;
+  }
+
+  body {
+    overflow: hidden;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  #root {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  #root > div {
+    flex: 1 1 0%;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  * {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  *::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+  }
+
+  input, textarea {
+    font-size: 16px !important;
+  }
+
+  button, [role="button"] {
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  img {
+    user-select: none;
+    -webkit-user-drag: none;
+  }
 `;
 
 function useWebShell() {
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+
     const style = document.createElement('style');
     style.id = 'moto-radar-web-shell';
     style.textContent = WEB_CSS;
     document.head.appendChild(style);
+
+    // Safari's visual viewport changes as its browser chrome expands/collapses.
+    // Use the actually visible height instead of freezing the app at 100svh.
+    const viewport = window.visualViewport;
+    const updateViewportHeight = () => {
+      const height = viewport?.height ?? window.innerHeight;
+      document.documentElement.style.setProperty('--moto-radar-viewport-height', `${Math.round(height)}px`);
+    };
+
     const meta = document.querySelector('meta[name="viewport"]');
-    meta?.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover');
-    return () => { style.remove(); };
+    const previousViewport = meta?.getAttribute('content') ?? null;
+    // Keep pinch-to-zoom available for accessibility; the 16px input rule prevents
+    // Safari's automatic focus zoom without disabling user zoom globally.
+    meta?.setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');
+
+    updateViewportHeight();
+    viewport?.addEventListener('resize', updateViewportHeight);
+    window.addEventListener('resize', updateViewportHeight);
+    window.addEventListener('orientationchange', updateViewportHeight);
+
+    return () => {
+      viewport?.removeEventListener('resize', updateViewportHeight);
+      window.removeEventListener('resize', updateViewportHeight);
+      window.removeEventListener('orientationchange', updateViewportHeight);
+      if (previousViewport !== null) meta?.setAttribute('content', previousViewport);
+      style.remove();
+      document.documentElement.style.removeProperty('--moto-radar-viewport-height');
+    };
   }, []);
+}
+
+function useWebRouteTransition() {
+  const pathname = usePathname();
+  const previousPath = useRef(pathname);
+
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const frame = window.requestAnimationFrame(() => {
+      const screen = document.querySelector<HTMLElement>('#root > div');
+      screen?.animate(
+        [
+          { opacity: 0.86, transform: 'translate3d(12px, 0, 0)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+        ],
+        { duration: 220, easing: 'cubic-bezier(.2,.75,.25,1)' },
+      );
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname]);
 }
 
 function Shell() {
   useWebShell();
+  useWebRouteTransition();
   const { colors, resolved } = useTheme();
   return (
     <>
