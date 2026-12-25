@@ -19,7 +19,9 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro",
+      "output": "static"
     },
     "plugins": [
       "expo-font",
@@ -27,7 +29,7 @@
       [
         "expo-location",
         {
-          "locationAlwaysAndWhenInUsePermission": "O Moto Radar usa sua posi\u00e7\u00e3o para calcular dist\u00e2ncia at\u00e9 as lojas e sugerir a melhor rota."
+          "locationAlwaysAndWhenInUsePermission": "O Moto Radar usa sua posição para calcular distância até as lojas e sugerir a melhor rota."
         }
       ]
     ],

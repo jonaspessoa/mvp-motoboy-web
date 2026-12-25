@@ -16,7 +16,7 @@ export default function MovementScreen() {
   const lojas = [...mockEstablishments].sort((a, b) => b.pedidosPorHora - a.pedidosPorHora).slice(0, 3);
   return (
     <Screen>
-      <ScrollView contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
+      <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
         <ScreenHeader title="Movimento por horário" subtitle="Compare a última hora com o movimento atual." />
         <View style={{ paddingHorizontal: spacing.xl, gap: spacing.lg }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>

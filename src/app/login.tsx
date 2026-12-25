@@ -34,7 +34,7 @@ export default function LoginScreen() {
   return (
     <Screen>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
-        <ScrollView contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
+        <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
           <ScreenHeader title="Entrar" subtitle="Acesse sua conta para ver a demanda perto de você." />
           <View style={{ paddingHorizontal: spacing.xl, gap: spacing.lg }}>
             <SimulatedBadge label="Login demonstrativo • sem backend" />

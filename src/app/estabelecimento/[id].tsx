@@ -40,7 +40,7 @@ export default function EstablishmentScreen() {
 
   return (
     <Screen>
-      <ScrollView contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
+      <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
         <ScreenHeader title={loja.nome} subtitle={`Ponto de interesse • ${region?.nome ?? ''}, São Paulo`} />
         <View style={{ paddingHorizontal: spacing.xl, gap: spacing.lg }}>
           <View style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap', alignItems: 'center' }}>
