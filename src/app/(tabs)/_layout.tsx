@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { TabList, Tabs, TabSlot, TabTrigger, type TabTriggerSlotProps } from 'expo-router/ui';
 import type { ElementRef, Ref } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Platform, Pressable, Text, View, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../../context/ThemeContext';
 import { fonts } from '../../theme/tokens';
@@ -26,17 +26,28 @@ function TabButton({ icon, children, isFocused, ref, ...props }: TabButtonProps)
 export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   const { colors } = useTheme();
+  const isWeb = Platform.OS === 'web';
+  // Web: o documento rola e o menu fica fixo no rodapé da janela
+  // (position:fixed); o respiro embaixo do conteúdo evita o menu
+  // cobrir o fim da tela. Nativo: coluna flex como antes.
+  const tabsStyle: ViewStyle = isWeb
+    ? { flex: 1, flexDirection: 'column', backgroundColor: colors.night }
+    : { flex: 1, minHeight: 0, height: '100%', flexDirection: 'column', backgroundColor: colors.night };
+  const tabListStyle = {
+    flexDirection: 'row', flexShrink: 0, backgroundColor: colors.carbon,
+    borderTopWidth: 1, borderTopColor: colors.line,
+    paddingTop: 8, paddingHorizontal: 12,
+    paddingBottom: Math.max(insets.bottom, 10),
+    ...(isWeb
+      ? { position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 50 }
+      : { position: 'relative' }),
+  } as ViewStyle;
   return (
-    <Tabs style={{ flex: 1, minHeight: 0, minWidth: 0, flexDirection: 'column', backgroundColor: colors.night }}>
-      <View style={{ flex: 1, minHeight: 0, minWidth: 0, overflow: 'hidden' }}>
+    <Tabs style={tabsStyle}>
+      <View style={isWeb ? { flex: 1, paddingBottom: 104 } : { flex: 1, minHeight: 0 }}>
         <TabSlot />
       </View>
-      <TabList style={{
-        flexDirection: 'row', flexShrink: 0, position: 'relative', backgroundColor: colors.carbon,
-        borderTopWidth: 1, borderTopColor: colors.line,
-        paddingTop: 8, paddingHorizontal: 12,
-        paddingBottom: Math.max(insets.bottom, 10),
-      }}>
+      <TabList style={tabListStyle}>
         <TabTrigger name="inicio" href="/inicio" asChild>
           <TabButton icon="locate">Mapa</TabButton>
         </TabTrigger>

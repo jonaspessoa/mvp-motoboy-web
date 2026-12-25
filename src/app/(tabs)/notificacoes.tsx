@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
-import { EmptyState, Screen, SectionTitle, SimulatedBadge } from '../../components/ui';
+import { Pressable, Text, View } from 'react-native';
+import { EmptyState, Screen, SectionTitle, SimulatedBadge, AppScrollView } from '../../components/ui';
 import { useTheme } from '../../context/ThemeContext';
 import { mockNotifications } from '../../data/establishments';
 import { KEYS, readJSON, writeJSON } from '../../services/storage';
@@ -21,7 +21,7 @@ export default function NotificationsScreen() {
   const unread = mockNotifications.filter((n) => !read.includes(n.id)).length;
   return (
     <Screen>
-      <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg }}>
+      <AppScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg }}>
         <View style={{ paddingTop: spacing.md, gap: 4 }}>
           <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={{ fontFamily: fonts.display, fontSize: 24, lineHeight: 30, letterSpacing: -0.3, color: colors.cloud }}>Notificações</Text>
           <Text style={{ fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: colors.steel }}>Alertas úteis para escolher onde rodar.</Text>
@@ -60,7 +60,7 @@ export default function NotificationsScreen() {
             })}
           </View>
         ))}
-      </ScrollView>
+      </AppScrollView>
     </Screen>
   );
 }

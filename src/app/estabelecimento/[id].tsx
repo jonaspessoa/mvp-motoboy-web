@@ -1,9 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { ScrollView, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { RealMap } from '../../components/RealMap';
-import { Card, DemandPill, EmptyState, PrimaryButton, Screen, ScreenHeader, SectionTitle, SimulatedBadge } from '../../components/ui';
+import { Card, DemandPill, EmptyState, PrimaryButton, Screen, ScreenHeader, SectionTitle, SimulatedBadge, AppScrollView } from '../../components/ui';
 import { useTheme } from '../../context/ThemeContext';
 import { getEstablishment } from '../../data/establishments';
 import { useUserLocation } from '../../hooks/useUserLocation';
@@ -40,7 +40,7 @@ export default function EstablishmentScreen() {
 
   return (
     <Screen>
-      <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
+      <AppScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
         <ScreenHeader title={loja.nome} subtitle={`Ponto de interesse • ${region?.nome ?? ''}, São Paulo`} />
         <View style={{ paddingHorizontal: spacing.xl, gap: spacing.lg }}>
           <View style={{ flexDirection: 'row', gap: spacing.sm, flexWrap: 'wrap', alignItems: 'center' }}>
@@ -100,7 +100,7 @@ export default function EstablishmentScreen() {
             </Card>
           ))}
         </View>
-      </ScrollView>
+      </AppScrollView>
     </Screen>
   );
 }

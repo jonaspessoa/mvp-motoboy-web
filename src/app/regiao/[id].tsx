@@ -1,9 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { RealMap } from '../../components/RealMap';
-import { Card, DemandPill, EmptyState, PrimaryButton, Screen, ScreenHeader, SectionTitle, SimulatedBadge } from '../../components/ui';
+import { Card, DemandPill, EmptyState, PrimaryButton, Screen, ScreenHeader, SectionTitle, SimulatedBadge, AppScrollView } from '../../components/ui';
 import { useTheme } from '../../context/ThemeContext';
 import { mockEstablishments } from '../../data/establishments';
 import { hourlyDemand } from '../../data/establishments';
@@ -47,7 +47,7 @@ export default function RegionScreen() {
 
   return (
     <Screen>
-      <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
+      <AppScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
         <ScreenHeader title={region.nome} subtitle={region.descricao} />
         <View style={{ paddingHorizontal: spacing.xl, gap: spacing.lg }}>
           <View style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -117,7 +117,7 @@ export default function RegionScreen() {
           ))}
           {loc.status === 'loading' ? <ActivityIndicator color={colors.radar} /> : null}
         </View>
-      </ScrollView>
+      </AppScrollView>
     </Screen>
   );
 }

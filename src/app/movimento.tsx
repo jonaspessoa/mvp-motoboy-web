@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
-import { Card, Chip, DemandPill, Screen, ScreenHeader, SectionTitle, SimulatedBadge } from '../components/ui';
+import { Pressable, Text, View } from 'react-native';
+import { Card, Chip, DemandPill, Screen, ScreenHeader, SectionTitle, SimulatedBadge, AppScrollView } from '../components/ui';
 import { useTheme } from '../context/ThemeContext';
 import { hourlyDemand, mockEstablishments } from '../data/establishments';
 import { fonts, spacing } from '../theme/tokens';
@@ -16,7 +16,7 @@ export default function MovementScreen() {
   const lojas = [...mockEstablishments].sort((a, b) => b.pedidosPorHora - a.pedidosPorHora).slice(0, 3);
   return (
     <Screen>
-      <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
+      <AppScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
         <ScreenHeader title="Movimento por horário" subtitle="Compare a última hora com o movimento atual." />
         <View style={{ paddingHorizontal: spacing.xl, gap: spacing.lg }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
@@ -61,7 +61,7 @@ export default function MovementScreen() {
           ))}
           <Chip label="Ver rotas eficientes" onPress={() => router.push('/rotas')} />
         </View>
-      </ScrollView>
+      </AppScrollView>
     </Screen>
   );
 }

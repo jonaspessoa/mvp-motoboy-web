@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
-import { Chip, Screen, ScreenHeader, SectionTitle } from '../components/ui';
+import { KeyboardAvoidingView, Platform, Pressable, Text, TextInput, View } from 'react-native';
+import { Chip, Screen, ScreenHeader, SectionTitle, AppScrollView } from '../components/ui';
 import { useTheme } from '../context/ThemeContext';
 import { KEYS, readJSON, writeJSON } from '../services/storage';
 import { fonts, radius, spacing } from '../theme/tokens';
@@ -56,7 +56,7 @@ export default function HelpScreen() {
           <Text style={{ fontFamily: fonts.bodySemi, fontSize: 14, color: colors.cloud }}>Assistente Moto</Text>
           <Text style={{ fontFamily: fonts.body, fontSize: 13, color: colors.steel }}>Online • posso ajudar com o app</Text>
         </View>
-        <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} ref={(r) => { scrollRef.current = r as typeof scrollRef.current; }} contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingVertical: spacing.lg, gap: spacing.md }}>
+        <AppScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false} ref={(r) => { scrollRef.current = r as typeof scrollRef.current; }} contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingVertical: spacing.lg, gap: spacing.md }}>
           {messages.map((m, i) => (
             <View key={i} style={{
               alignSelf: m.de === 'voce' ? 'flex-end' : 'flex-start', maxWidth: '85%',
@@ -71,7 +71,7 @@ export default function HelpScreen() {
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
             {SUGESTOES.map((s) => <Chip key={s} label={s} onPress={() => send(s)} />)}
           </View>
-        </ScrollView>
+        </AppScrollView>
         <View style={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.lg, gap: spacing.sm }}>
           <View style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }}>
             <TextInput value={input} onChangeText={setInput} onSubmitEditing={() => send(input)}

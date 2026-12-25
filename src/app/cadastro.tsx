@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, View } from 'react-native';
-import { Field, PrimaryButton, Screen, ScreenHeader, SimulatedBadge } from '../components/ui';
+import { KeyboardAvoidingView, Platform, Pressable, Text, View } from 'react-native';
+import { Field, PrimaryButton, Screen, ScreenHeader, SimulatedBadge, AppScrollView } from '../components/ui';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { fonts, spacing } from '../theme/tokens';
@@ -38,7 +38,7 @@ export default function RegisterScreen() {
   return (
     <Screen>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
-        <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
+        <AppScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
           <ScreenHeader title="Criar conta" subtitle="Leva menos de um minuto." />
           <View style={{ paddingHorizontal: spacing.xl, gap: spacing.lg }}>
             <SimulatedBadge label="Cadastro demonstrativo • sem backend" />
@@ -63,7 +63,7 @@ export default function RegisterScreen() {
               </Pressable>
             </View>
           </View>
-        </ScrollView>
+        </AppScrollView>
       </KeyboardAvoidingView>
     </Screen>
   );

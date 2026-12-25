@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { Platform, Pressable, RefreshControl, ScrollView, Text, View } from 'react-native';
+import { Platform, Pressable, RefreshControl, Text, View } from 'react-native';
 import { RealMap } from '../../components/RealMap';
-import { Card, Chip, DemandPill, PrimaryButton, Screen, SectionTitle, SimulatedBadge } from '../../components/ui';
+import { Card, Chip, DemandPill, PrimaryButton, Screen, SectionTitle, SimulatedBadge, AppScrollView } from '../../components/ui';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme } from '../../context/ThemeContext';
 import { useUserLocation } from '../../hooks/useUserLocation';
@@ -24,7 +24,7 @@ export default function HomeScreen() {
 
   return (
     <Screen>
-      <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false}
+      <AppScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.md }}
         refreshControl={Platform.OS === 'web' ? undefined : <RefreshControl refreshing={loc.status === 'loading'} onRefresh={loc.refresh} tintColor={colors.radar} />}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingTop: spacing.sm }}>
@@ -146,7 +146,7 @@ export default function HomeScreen() {
         <Text style={{ fontFamily: fonts.body, fontSize: 12, color: colors.steel, textAlign: 'center' }}>
           Potencial estimado com dados simulados — não é contagem real de pedidos.
         </Text>
-      </ScrollView>
+      </AppScrollView>
     </Screen>
   );
 }

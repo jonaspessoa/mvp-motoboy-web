@@ -1,8 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Pressable, ScrollView, Switch, Text, View } from 'react-native';
-import { Card, Screen, SectionTitle, SimulatedBadge } from '../../components/ui';
+import { Pressable, Switch, Text, View } from 'react-native';
+import { Card, Screen, SectionTitle, SimulatedBadge, AppScrollView } from '../../components/ui';
 import { useAuth } from '../../context/AuthContext';
 import { useTheme, type ThemeMode } from '../../context/ThemeContext';
 import { KEYS, readJSON, writeJSON } from '../../services/storage';
@@ -37,7 +37,7 @@ export default function ProfileScreen() {
 
   return (
     <Screen>
-      <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg }}>
+      <AppScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg }}>
         <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={{ fontFamily: fonts.display, fontSize: 24, lineHeight: 30, letterSpacing: -0.3, color: colors.cloud, paddingTop: spacing.md }}>Perfil e preferências</Text>
         <Card>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
@@ -93,7 +93,7 @@ export default function ProfileScreen() {
             <Text style={{ fontFamily: fonts.bodySemi, fontSize: 15, color: colors.pulse }}>Sair da conta</Text>
           </View>
         </Pressable>
-      </ScrollView>
+      </AppScrollView>
     </Screen>
   );
 }

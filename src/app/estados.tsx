@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
-import { Card, Chip, PrimaryButton, Screen, ScreenHeader, Skeleton } from '../components/ui';
+import { Card, Chip, PrimaryButton, Screen, ScreenHeader, Skeleton, AppScrollView } from '../components/ui';
 import { useTheme } from '../context/ThemeContext';
 import { fonts, spacing } from '../theme/tokens';
 
@@ -44,7 +44,7 @@ export default function StatesScreen() {
 
   return (
     <Screen>
-      <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
+      <AppScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
         <ScreenHeader title="Estados do app" subtitle="Como o Moto Radar se comporta quando algo sai do roteiro." />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.xl, gap: spacing.sm }}>
           {TIPOS.map((t) => (
@@ -114,7 +114,7 @@ export default function StatesScreen() {
             </>
           ) : null}
         </View>
-      </ScrollView>
+      </AppScrollView>
     </Screen>
   );
 }

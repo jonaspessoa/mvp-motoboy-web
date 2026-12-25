@@ -1,9 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import type { ReactNode } from 'react';
+import { forwardRef, useImperativeHandle, type ReactNode } from 'react';
 import {
-  ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View,
-  type TextInputProps, type ViewStyle,
+  ActivityIndicator, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View,
+  type ScrollViewProps, type TextInputProps, type ViewStyle,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTheme } from '../context/ThemeContext';
@@ -12,12 +12,49 @@ import { DEMAND_LEVEL_LABEL, type DemandLevel } from '../types';
 
 export function Screen({ children, edges = ['top'] }: { children: ReactNode; edges?: ('top' | 'bottom')[] }) {
   const { colors } = useTheme();
+  // Web: sem altura travada — a tela cresce com o conteúdo e quem rola é
+  // o documento (rolagem nativa do navegador). Nativo: altura cheia.
+  const style: ViewStyle = Platform.OS === 'web'
+    ? { flex: 1, backgroundColor: colors.night }
+    : { flex: 1, minHeight: 0, height: '100%', backgroundColor: colors.night };
   return (
-    <SafeAreaView edges={edges} style={{ flex: 1, minHeight: 0, backgroundColor: colors.night }}>
+    <SafeAreaView edges={edges} style={style}>
       {children}
     </SafeAreaView>
   );
 }
+
+/**
+ * Rolagem vertical das telas.
+ * Nativo: ScrollView de verdade. Web: NÃO é container de rolagem — é uma
+ * View comum que cresce com o conteúdo, e a rolagem é a do documento
+ * (body). Container interno com overflow dentro de shell travado era o que
+ * impedia o arrastar no Safari do iPhone. Horizontal continua ScrollView
+ * nas duas plataformas (fileira de chips).
+ */
+export const AppScrollView = forwardRef<unknown, ScrollViewProps>(function AppScrollView(
+  { horizontal, contentContainerStyle, style, children, ...props }, ref,
+) {
+  useImperativeHandle(ref, () => ({
+    scrollToEnd: () => {
+      if (typeof window !== 'undefined') {
+        window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
+      }
+    },
+    scrollTo: (options?: { y?: number }) => {
+      if (typeof window !== 'undefined') window.scrollTo({ top: options?.y ?? 0 });
+    },
+  }));
+
+  if (Platform.OS !== 'web' || horizontal) {
+    return (
+      <ScrollView ref={ref as never} horizontal={horizontal} style={style} contentContainerStyle={contentContainerStyle} {...props}>
+        {children}
+      </ScrollView>
+    );
+  }
+  return <View style={[{ flexDirection: 'column' }, contentContainerStyle]}>{children}</View>;
+});
 
 export function ScreenHeader({ title, subtitle, back = true }: { title: string; subtitle?: string; back?: boolean }) {
   const { colors } = useTheme();

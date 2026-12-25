@@ -1,9 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, Text, TextInput, View } from 'react-native';
 import { RealMap } from '../components/RealMap';
-import { Card, DemandPill, EmptyState, Screen, ScreenHeader, SectionTitle, SimulatedBadge } from '../components/ui';
+import { Card, DemandPill, EmptyState, Screen, ScreenHeader, SectionTitle, SimulatedBadge, AppScrollView } from '../components/ui';
 import { useTheme } from '../context/ThemeContext';
 import { mockEstablishments } from '../data/establishments';
 import { useUserLocation } from '../hooks/useUserLocation';
@@ -61,7 +61,7 @@ export default function RoutesScreen() {
 
   return (
     <Screen>
-      <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
+      <AppScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg, paddingBottom: spacing.xxl }}>
         <ScreenHeader title="Rotas mais eficientes" subtitle="Priorize o caminho curto até pontos com maior demanda." />
         <View style={{ paddingHorizontal: spacing.xl, gap: spacing.lg }}>
           <SimulatedBadge label="Demanda simulada • rotas e distâncias reais" />
@@ -134,7 +134,7 @@ export default function RoutesScreen() {
             </Card>
           ))}
         </View>
-      </ScrollView>
+      </AppScrollView>
     </Screen>
   );
 }

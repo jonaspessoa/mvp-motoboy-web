@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, Text, TextInput, View } from 'react-native';
 import { RealMap } from '../../components/RealMap';
-import { Chip, DemandPill, EmptyState, Screen, SectionTitle, SimulatedBadge } from '../../components/ui';
+import { Chip, DemandPill, EmptyState, Screen, SectionTitle, SimulatedBadge, AppScrollView } from '../../components/ui';
 import { useTheme } from '../../context/ThemeContext';
 import { mockEstablishments } from '../../data/establishments';
 import { useUserLocation } from '../../hooks/useUserLocation';
@@ -31,7 +31,7 @@ export default function EstablishmentsScreen() {
 
   return (
     <Screen>
-      <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg }}>
+      <AppScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingHorizontal: spacing.xl, paddingBottom: spacing.xxl, gap: spacing.lg }}>
         <View style={{ paddingTop: spacing.md, gap: spacing.md }}>
           <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.85} style={{ fontFamily: fonts.display, fontSize: 24, lineHeight: 30, letterSpacing: -0.3, color: colors.cloud }}>Estabelecimentos</Text>
           <View style={{ flexDirection: 'row', backgroundColor: colors.raised, borderRadius: radius.pill, padding: 4 }}>
@@ -103,7 +103,7 @@ export default function EstablishmentsScreen() {
             </Pressable>
           </>
         )}
-      </ScrollView>
+      </AppScrollView>
     </Screen>
   );
 }

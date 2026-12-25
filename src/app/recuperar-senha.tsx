@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
-import { Field, PrimaryButton, Screen, ScreenHeader } from '../components/ui';
+import { KeyboardAvoidingView, Platform, Text, View } from 'react-native';
+import { Field, PrimaryButton, Screen, ScreenHeader, AppScrollView } from '../components/ui';
 import { useTheme } from '../context/ThemeContext';
 import { fonts, spacing } from '../theme/tokens';
 
@@ -22,7 +22,7 @@ export default function RecoverScreen() {
   return (
     <Screen>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
-        <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg }}>
+        <AppScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg }}>
           <ScreenHeader title="Recuperar senha" subtitle="Informe seu e-mail e enviaremos um link para criar uma nova senha." />
           <View style={{ paddingHorizontal: spacing.xl, gap: spacing.lg }}>
             {sent ? (
@@ -41,7 +41,7 @@ export default function RecoverScreen() {
               </>
             )}
           </View>
-        </ScrollView>
+        </AppScrollView>
       </KeyboardAvoidingView>
     </Screen>
   );
