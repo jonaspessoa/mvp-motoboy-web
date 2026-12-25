@@ -12,6 +12,7 @@ import { ThemeProvider, useTheme } from '../context/ThemeContext';
 
 const WEB_CSS = `
   html, body, #root {
+    box-sizing: border-box;
     width: 100%;
     height: 100%;
     height: var(--moto-radar-viewport-height, 100dvh);
@@ -40,7 +41,8 @@ const WEB_CSS = `
     min-height: 0;
   }
 
-  * {
+  *, *::before, *::after {
+    box-sizing: border-box;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
   }
@@ -92,11 +94,13 @@ function useWebShell() {
 
     updateViewportHeight();
     viewport?.addEventListener('resize', updateViewportHeight);
+    viewport?.addEventListener('scroll', updateViewportHeight);
     window.addEventListener('resize', updateViewportHeight);
     window.addEventListener('orientationchange', updateViewportHeight);
 
     return () => {
       viewport?.removeEventListener('resize', updateViewportHeight);
+      viewport?.removeEventListener('scroll', updateViewportHeight);
       window.removeEventListener('resize', updateViewportHeight);
       window.removeEventListener('orientationchange', updateViewportHeight);
       if (previousViewport !== null) meta?.setAttribute('content', previousViewport);
