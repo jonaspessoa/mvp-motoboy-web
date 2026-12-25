@@ -1,9 +1,9 @@
 import { Inter_400Regular, Inter_500Medium, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
 import { Sora_600SemiBold, Sora_700Bold } from '@expo-google-fonts/sora';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { Stack, usePathname } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { ActivityIndicator, Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { RadarLogo } from '../components/ui';
@@ -65,25 +65,6 @@ const WEB_CSS = `
     user-select: none;
     -webkit-user-drag: none;
   }
-
-  @media (prefers-reduced-motion: no-preference) {
-    #root [data-moto-screen-enter] {
-      animation: moto-screen-enter 220ms cubic-bezier(.2,.75,.25,1) both;
-    }
-  }
-
-  @keyframes moto-screen-enter {
-    from { opacity: .82; transform: translate3d(10px, 0, 0); }
-    to { opacity: 1; transform: translate3d(0, 0, 0); }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      scroll-behavior: auto !important;
-      animation-duration: .01ms !important;
-      transition-duration: .01ms !important;
-    }
-  }
 `;
 
 function useWebShell() {
@@ -105,6 +86,8 @@ function useWebShell() {
 
     const meta = document.querySelector('meta[name="viewport"]');
     const previousViewport = meta?.getAttribute('content') ?? null;
+    // Keep pinch-to-zoom available for accessibility; the 16px input rule prevents
+    // Safari's automatic focus zoom without disabling user zoom globally.
     meta?.setAttribute('content', 'width=device-width, initial-scale=1, viewport-fit=cover');
 
     updateViewportHeight();
@@ -123,8 +106,33 @@ function useWebShell() {
   }, []);
 }
 
+function useWebRouteTransition() {
+  const pathname = usePathname();
+  const previousPath = useRef(pathname);
+
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    if (previousPath.current === pathname) return;
+    previousPath.current = pathname;
+
+    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    const frame = window.requestAnimationFrame(() => {
+      const screen = document.querySelector<HTMLElement>('#root > div');
+      screen?.animate(
+        [
+          { opacity: 0.86, transform: 'translate3d(12px, 0, 0)' },
+          { opacity: 1, transform: 'translate3d(0, 0, 0)' },
+        ],
+        { duration: 220, easing: 'cubic-bezier(.2,.75,.25,1)' },
+      );
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [pathname]);
+}
+
 function Shell() {
   useWebShell();
+  useWebRouteTransition();
   const { colors, resolved } = useTheme();
   return (
     <>
