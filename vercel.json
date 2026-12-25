@@ -1,0 +1,1 @@
+{"$schema":"https://openapi.vercel.sh/vercel.json","buildCommand":"npx expo export --platform web --output-dir dist-web","framework":null,"installCommand":"npm install --legacy-peer-deps","outputDirectory":"dist-web","rewrites":[{"destination":"/index.html","source":"/(.*)"}]}

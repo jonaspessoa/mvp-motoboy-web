@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "Moto Radar",
+    "slug": "app-motoboy",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#101715",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "O Moto Radar usa sua posi\u00e7\u00e3o para calcular dist\u00e2ncia at\u00e9 as lojas e sugerir a melhor rota."
+        }
+      ]
+    ],
+    "scheme": "motoradar",
+    "splash": {
+      "backgroundColor": "#101715"
+    }
+  }
+}
