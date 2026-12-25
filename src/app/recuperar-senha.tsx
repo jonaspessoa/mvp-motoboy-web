@@ -22,7 +22,7 @@ export default function RecoverScreen() {
   return (
     <Screen>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
-        <ScrollView style={{ flex: 1, minHeight: 0, height: '100%' }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg }}>
+        <ScrollView style={{ flex: 1, minHeight: 0 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ gap: spacing.lg }}>
           <ScreenHeader title="Recuperar senha" subtitle="Informe seu e-mail e enviaremos um link para criar uma nova senha." />
           <View style={{ paddingHorizontal: spacing.xl, gap: spacing.lg }}>
             {sent ? (
